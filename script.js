@@ -30,6 +30,7 @@ class Board extends HTMLElement {
     }  
 
     #handleMouseClick (cellIndex) {
+        gameLoop();
     }
 }
 
@@ -79,3 +80,9 @@ const scoreboard = document.getElementById("info-box");
 document.getElementById("grid-box").appendChild(board);
 scoreboard.prepend(player1);
 scoreboard.append(player2);
+let round = 1;
+
+function gameLoop() {
+    console.log("working" + round);
+    ++round;
+}
