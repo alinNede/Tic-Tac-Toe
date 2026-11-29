@@ -9,6 +9,8 @@ body {
 
 .container {
     margin: 100px;
+    display: flex;
+    column-gap: 160px;
 }
 
 .span-element {
@@ -16,7 +18,7 @@ body {
     padding-left: 20px;
     background-color: black;
     color: whitesmoke;
-    
+
 }
 
 .grid-board {
@@ -30,10 +32,35 @@ body {
 
 .grid-cell {
     background-color: black;
-    display: flexbox;
+    display: flex;
     color: lightgray;
     font-size: medium;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+}
+
+.label-style {
+    color: lightgray;
+    font-size: medium;
+    justify-content: left;
+    cursor: pointer;
+}
+
+.player-img {
+    width: 63px;
+    height: 63px;
+    cursor: pointer;
+}
+
+.score-style {
+    color: lightgray;
+    font-size: large;
+}
+
+.tie-style {
+    color: lightgray;
+    font-size: large;
+    padding-right: 10%;
+    gap: 10px;
 }
