@@ -22,7 +22,7 @@ body {
 }
 
 .grid-board {
-    background-color: lightgray;
+    background-color: lightgrey;
     display: grid;
     grid-template-rows: repeat(3, 150px);
     grid-template-columns: repeat(3, 150px);
@@ -38,6 +38,11 @@ body {
     justify-content: center;
     align-items: center;
     cursor: pointer;
+}
+
+.highlighted {
+    background-color: rgb(4, 4, 36);
+    border-radius: 20%;
 }
 
 .label-style {

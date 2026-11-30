@@ -15,8 +15,12 @@ class Board extends HTMLElement {
         for (let i = 0; i < 9; ++i) {
             const cell = document.createElement("div");
             cell.classList.add("grid-cell");
+            cell.textContent = this.#boardData[i];
             cell.addEventListener('mouseover', () => {
                 this.#handleMouseOver(i);
+            });
+            cell.addEventListener('mouseout', () => {
+                this.#handleMouseOut(i);
             });
             cell.addEventListener('click', () => {
                 this.#handleMouseClick(i);
@@ -26,11 +30,32 @@ class Board extends HTMLElement {
         }
     }
 
+    #handleMouseOut (cellIndex) {
+        this.#cells[cellIndex].classList.remove("highlighted");
+    }
+
     #handleMouseOver (cellIndex) {
+        this.#cells[cellIndex].classList.add("highlighted");
+        // console.log(cellIndex);
     }  
 
     #handleMouseClick (cellIndex) {
-        gameLoop();
+        // https://stackoverflow.com/questions/23344625/create-javascript-custom-event
+        this.dispatchEvent(new CustomEvent("cell-click", {detail: cellIndex}));
+    }
+
+    drawSymbol(cellIndex, symbol) {
+        this.#boardData[cellIndex] = symbol;
+        this.#cells[cellIndex].textContent = symbol; 
+        // console.log("draw");   
+    }
+
+    getCellContent(cellIndex) {
+        return this.#cells[cellIndex].textContent;
+    }
+
+    setOver() {
+        return !this.#boardData.includes("");
     }
 }
 
@@ -70,19 +95,54 @@ class Player extends HTMLElement {
     }
 }
 
+class Game {
+    #board;
+    #player1;
+    #player2;
+    #currentPlayer;
+    #tieScore = 0;
+    #scoreboard;
+    #round;
+ 
+    constructor() {
+        this.#board = new Board();
+        this.#board.addEventListener("cell-click", (e) => {
+            this.#handleTurn(e.detail);
+        })
+        this.#player1 = new Player("resources/player1.svg", "PLAYER 1");;
+        this.#player2 = new Player("resources/player2.svg", "PLAYER 2");
+        this.#scoreboard = document.getElementById("info-box");
+        document.getElementById("grid-box").appendChild(this.#board);
+        this.#scoreboard.prepend(this.#player1);
+        this.#scoreboard.append(this.#player2);
+        this.#currentPlayer = this.#player1;
+        this.#round = 1;
+    }
+
+    #handleTurn(cellIndex) {
+        // console.log(cellIndex);
+        if (this.#board.getCellContent(cellIndex) != "") {
+            return;
+        }
+        if (this.#currentPlayer === this.#player1) {
+            this.#board.drawSymbol(cellIndex ,"X");
+            this.#currentPlayer = this.#player2;
+        } else {
+            this.#board.drawSymbol(cellIndex, "O");
+            this.#currentPlayer = this.#player1;
+        }
+        ++this.#round;
+        this.#checkGameState();
+    }
+    #checkGameState() {
+        if (this.#board.setOver()) {
+            // console.log("game over");
+            
+        }
+    }
+}
+
 window.customElements.define("grid-board", Board);
 window.customElements.define("player-element", Player);
-const board = new Board();
-const player1 = new Player("resources/player1.svg", "PLAYER 1");
-const player2 = new Player("resources/player2.svg", "PLAYER 2");
-const scoreboard = document.getElementById("info-box");
 
-document.getElementById("grid-box").appendChild(board);
-scoreboard.prepend(player1);
-scoreboard.append(player2);
-let round = 1;
-
-function gameLoop() {
-    console.log("working" + round);
-    ++round;
-}
+new Game();
