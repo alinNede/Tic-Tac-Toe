@@ -54,8 +54,13 @@ class Board extends HTMLElement {
         return this.#cells[cellIndex].textContent;
     }
 
-    setOver() {
+    isFull() {
         return !this.#boardData.includes("");
+    }
+
+    getGameResult() {
+        // To Do
+        return "T";
     }
 }
 
@@ -92,6 +97,15 @@ class Player extends HTMLElement {
         playerSpan.append(nameSpan, imgSpan);
         // append to this element all info of player object
         this.append(playerSpan, this.#scoreSpan);
+    }
+
+    addWin() {
+        ++this.#score;
+    }
+
+    updateScore() {
+        // this.#scoreSpan.textContent = "";
+        this.#scoreSpan.textContent = this.#score;
     }
 }
 
@@ -134,10 +148,31 @@ class Game {
         ++this.#round;
         this.#checkGameState();
     }
+    
     #checkGameState() {
-        if (this.#board.setOver()) {
-            // console.log("game over");
-            
+        if (this.#board.isFull()) {
+            this.#concludeGame();
+        }
+    }
+    
+    #concludeGame() {
+        this.#updateScore();
+        // this.#resetGame();
+    }
+
+    #updateScore() {
+        switch (this.#board.getGameResult()) {
+            case "X":
+                this.#player1.addWin();
+                this.#player1.updateScore();
+                break;
+            case "O":
+                this.#player2.addWin();
+                this.#player2.updateScore();
+                break;
+            default:
+                ++this.#tieScore;
+                document.getElementById("tie-score").textContent = this.#tieScore;
         }
     }
 }
