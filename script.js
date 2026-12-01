@@ -36,7 +36,6 @@ class Board extends HTMLElement {
 
     #handleMouseOver (cellIndex) {
         this.#cells[cellIndex].classList.add("highlighted");
-        // console.log(cellIndex);
     }  
 
     #handleMouseClick (cellIndex) {
@@ -46,8 +45,7 @@ class Board extends HTMLElement {
 
     drawSymbol(cellIndex, symbol) {
         this.#boardData[cellIndex] = symbol;
-        this.#cells[cellIndex].textContent = symbol; 
-        // console.log("draw");   
+        this.#cells[cellIndex].textContent = symbol;  
     }
 
     getCellContent(cellIndex) {
@@ -59,8 +57,25 @@ class Board extends HTMLElement {
     }
 
     getGameResult() {
-        // To Do
+        const winLines = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+        for (let [a, b, c] of winLines) {
+            if (this.#boardData[a] === this.#boardData[b] &&
+                 this.#boardData[a] === this.#boardData[c]) {
+                return this.#boardData[a];
+            }
+        }
         return "T";
+    }
+
+    reset() {
+        for (let i = 0; i < 9; ++i) {
+            this.#boardData.fill("");
+            this.#cells[i].textContent = "";
+        }
     }
 }
 
@@ -104,7 +119,6 @@ class Player extends HTMLElement {
     }
 
     updateScore() {
-        // this.#scoreSpan.textContent = "";
         this.#scoreSpan.textContent = this.#score;
     }
 }
@@ -145,19 +159,20 @@ class Game {
             this.#board.drawSymbol(cellIndex, "O");
             this.#currentPlayer = this.#player1;
         }
-        ++this.#round;
         this.#checkGameState();
     }
     
     #checkGameState() {
         if (this.#board.isFull()) {
-            this.#concludeGame();
+            setTimeout(() => {
+                this.#nextRound();
+            }, 1500);
         }
     }
     
-    #concludeGame() {
+    #nextRound() {
         this.#updateScore();
-        // this.#resetGame();
+        this.#resetBoard();
     }
 
     #updateScore() {
@@ -175,9 +190,22 @@ class Game {
                 document.getElementById("tie-score").textContent = this.#tieScore;
         }
     }
+
+    #resetBoard() {
+        this.#board.reset();
+        ++this.#round;
+        this.#setRoundPlayer();
+    }
+
+    #setRoundPlayer() {
+        if (this.#round % 2 === 0) {
+            this.#currentPlayer = this.#player2;
+        } else {
+            this.#currentPlayer = this.#player1;
+        }
+    }
 }
 
 window.customElements.define("grid-board", Board);
 window.customElements.define("player-element", Player);
-
 new Game();
