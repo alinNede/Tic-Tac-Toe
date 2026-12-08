@@ -11,11 +11,12 @@ body {
     margin: 150px;
     display: flex;
     column-gap: 160px;
+    align-items: center;
 }
 
 .span-element {
     padding-block-start: 0%;
-    padding-left: 20px;
+    padding-left: 50px;
     background-color: black;
     color: whitesmoke;
 
